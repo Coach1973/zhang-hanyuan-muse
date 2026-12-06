@@ -53,7 +53,8 @@ p { margin: 0 0 14px; }
 .btn-ghost { background: #fff; color: #173828; border: 2px solid #173828; }
 .hero-visual { position: relative; height: 620px; min-width: 0; }
 .sun-wrap { position: absolute; left: -200px; top: -100px; width: 620px; height: 620px; z-index: 1; pointer-events: none; }
-.sun-svg { width: 100%; height: 100%; display: block; }
+.sun-svg { width: 100%; height: 100%; display: block; transform-origin: center; animation: sunbreathe 3s ease-in-out infinite; }
+@keyframes sunbreathe { 0%,100% { transform: scale(1); opacity: .6; filter: brightness(.66); } 50% { transform: scale(1.12); opacity: 1; filter: brightness(1); } }
 .sun-rays { transform-box: fill-box; transform-origin: center; animation: raypulse 1.8s ease-in-out infinite; }
 @keyframes raypulse { 0%,100% { transform: scale(1) rotate(-2.5deg); opacity: .55; } 50% { transform: scale(1.18) rotate(2.5deg); opacity: 1; } }
 .sun-halo { transform-box: fill-box; transform-origin: center; animation: halopulse 1.8s ease-in-out infinite; }
@@ -62,8 +63,8 @@ p { margin: 0 0 14px; }
 @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.5) rotate(0deg); } 50% { opacity: 1; transform: scale(1.35) rotate(25deg); } }
 .arch { position: absolute; right: 10px; bottom: 0; width: 330px; z-index: 3; border: 10px solid #fff; border-radius: 999px 999px 18px 18px; overflow: hidden; box-shadow: 0 24px 48px rgba(23,56,40,.28); background: #FFE27A; }
 .arch img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
-.arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.75) 50%, transparent 64%); transform: translateX(-130%); animation: sweepCycle 6s ease-in-out .8s infinite; pointer-events: none; }
-@keyframes sweepCycle { 0% { transform: translateX(-130%); } 35% { transform: translateX(130%); } 100% { transform: translateX(130%); } }
+.arch::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.55) 50%, transparent 70%); transform: translateX(-150%); animation: sweepCycle 5s ease-in-out .8s infinite; pointer-events: none; }
+@keyframes sweepCycle { 0% { transform: translateX(-150%); } 40% { transform: translateX(150%); } 100% { transform: translateX(150%); } }
 .arch-cap { position: absolute; right: 10px; bottom: -38px; z-index: 3; font-size: 20px; color: #1F5B3F; margin: 0; white-space: nowrap; }
 
 /* number band */
@@ -166,6 +167,7 @@ footer a { color: #FFD860; font-weight: 700; }
   .marquee-track { animation: none; }
   .sun-rays { animation: none; }
   .sun-halo { animation: none; }
+  .sun-svg { animation: none; }
   .spark { animation: none; opacity: .8; }
   .arch::after { animation: none; display: none; }
   html { scroll-behavior: auto; }
